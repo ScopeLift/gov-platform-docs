@@ -1,20 +1,30 @@
 ---
-description: Gasless voting enables free voting for tokenholder on Cactus
+description: Check the voting power and wallet limits for sponsored votes on Compound, ENS, and Uniswap.
 ---
 
 # Gasless voting
 
-Voting has [become unaffordable](https://x.com/LefterisJP/status/1766881140713935136?s=20) for many delegates on Ethereum L1. Cactus provides the infrastructure for organizations to fund a budget for gasless voting and execute voting transactions via a relayer service. The mechanism operates seamlessly as the allocated budget is submitted to Cactus for the facilitation of these transactions.
+Compound, ENS, and Uniswap cover gas for eligible token votes on Ethereum mainnet. Your wallet must meet the minimum **at the proposal snapshot**, when the proposal records voting power.
 
-To learn more about how relay works & why it's important read the [Relay section.](/how-to-use-tally/voting-on-proposals/relay/)
+| Organization | Minimum voting power | Sponsored votes per wallet |
+| --- | ---: | ---: |
+| Compound | 1,000 COMP | 10 |
+| ENS | 100 ENS | 99 |
+| Uniswap | 100 UNI | 20 |
 
+## Does my wallet qualify?
 
+- **Voting power** includes tokens you delegated to yourself and tokens others delegated to you. Holding tokens alone is insufficient. You don’t need an ENS name.
+- **Wallet limits** count all past sponsored votes separately for each organization, with no scheduled reset. Each wallet can use sponsorship once per proposal. Votes you pay for yourself don’t count.
+- **Proposal status** must be Active or Extended. These rules apply to token votes and exclude council votes.
+- Your **wallet** must be able to sign the message directly. Safe and other smart contract wallets can’t use sponsorship.
 
-Currently [ENS](https://www.tally.xyz/gov/ens) DAO sponsors gasless voting on Cactus will be live as of April 4, 2024.
+For example, if others delegated exactly 100 UNI to you by the snapshot, you meet the Uniswap minimum even if you own no UNI. After 19 sponsored Uniswap votes, you have one left. If your voting power rose from 90 to 100 UNI after the snapshot, that proposal still counts 90 UNI.
 
-## The parameters for gasless voting in the ENS DAO:
+## How to vote
 
-* Wallet must have ENS name registered as the wallet’s primary name
-* Wallet must have at least 100 ENS in delegated voting power
-* 8 votes per wallet (subject to increase)
+Connect your wallet and open the proposal. If you qualify, leave **Use sponsored voting** on and sign the message. Cactus submits your vote and pays the gas fee.
 
+To include a comment, turn sponsorship off and pay gas yourself. You can also pay your own gas if you’re eligible to vote but don’t qualify for sponsorship.
+
+ENS uses a separate [eligibility rule for gasless delegation](/how-to-use-tally/voting-on-proposals/relay/free-delegation).
