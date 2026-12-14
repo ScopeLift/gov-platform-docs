@@ -4,22 +4,22 @@ description: Check the voting power and wallet limits for sponsored votes on Com
 
 # Gasless voting
 
-Compound, ENS, and Uniswap cover gas for eligible token votes on Ethereum mainnet. Your wallet must meet the minimum **at the proposal snapshot**, when the proposal records voting power.
+Compound, ENS, and Uniswap each cover gas for up to **100 votes per wallet** on Ethereum mainnet. Your wallet must meet the minimum **at the proposal snapshot**, when the proposal records voting power.
 
-| Organization | Minimum voting power | Sponsored votes per wallet |
-| --- | ---: | ---: |
-| Compound | 1,000 COMP | 10 |
-| ENS | 100 ENS | 99 |
-| Uniswap | 100 UNI | 20 |
+| Organization | Minimum voting power |
+| --- | ---: |
+| Compound | 1,000 COMP |
+| ENS | 100 ENS |
+| Uniswap | 100 UNI |
 
 ## Does my wallet qualify?
 
 - **Voting power** includes tokens you delegated to yourself and tokens others delegated to you. Holding tokens alone is insufficient. You don’t need an ENS name.
-- **Wallet limits** count all past sponsored votes separately for each organization, with no scheduled reset. Each wallet can use sponsorship once per proposal. Votes you pay for yourself don’t count.
+- **Wallet limits** apply separately to each organization and have no scheduled reset. A sponsored vote counts when Cactus submits it, even if it later fails onchain. Each wallet can use sponsorship once per proposal. Votes you pay for yourself don’t count.
 - **Proposal status** must be Active or Extended. These rules apply to token votes and exclude council votes.
 - Your **wallet** must be able to sign the message directly. Safe and other smart contract wallets can’t use sponsorship.
 
-For example, if others delegated exactly 100 UNI to you by the snapshot, you meet the Uniswap minimum even if you own no UNI. After 19 sponsored Uniswap votes, you have one left. If your voting power rose from 90 to 100 UNI after the snapshot, that proposal still counts 90 UNI.
+For example, if others delegated exactly 100 UNI to you by the snapshot, you meet the Uniswap minimum even if you own no UNI. After 99 sponsored Uniswap votes, you have one left. If your voting power rose from 90 to 100 UNI after the snapshot, that proposal still counts 90 UNI.
 
 ## How to vote
 
