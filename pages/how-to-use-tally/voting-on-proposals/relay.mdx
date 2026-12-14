@@ -1,18 +1,20 @@
 ---
-description: Find out when Compound, ENS, and Uniswap cover gas fees on Cactus.
+description: Check when Compound, ENS, and Uniswap cover gas fees for voting and delegation.
 ---
 
 # Gasless voting and delegation (Relay)
 
-Relay lets you sign a message in your wallet while Cactus submits the transaction on Ethereum and pays the network fee. Your organization decides which actions it sponsors.
+Compound, ENS, and Uniswap each sponsor **one delegation and up to 100 votes per wallet** on Ethereum mainnet. With Relay, you sign a message in your wallet and Cactus submits the transaction and pays the network fee.
 
-| Organization | Voting | Delegation |
-| --- | --- | --- |
-| Compound | Sponsored | You pay gas |
-| ENS | Sponsored | Sponsored |
-| Uniswap | Sponsored | You pay gas |
+| Organization | [Delegation](/how-to-use-tally/voting-on-proposals/relay/free-delegation) minimum balance now | [Voting](/how-to-use-tally/voting-on-proposals/relay/gasless-voting) minimum power at snapshot |
+| --- | ---: | ---: |
+| Compound | 10 COMP | 1,000 COMP |
+| ENS | 10 ENS | 100 ENS |
+| Uniswap | 10 UNI | 100 UNI |
 
-**Voting** depends on your wallet’s [voting power at the proposal snapshot](/how-to-use-tally/voting-on-proposals/relay/gasless-voting). **Delegation** depends on your [ENS balance on April 30, 2023](/how-to-use-tally/voting-on-proposals/relay/free-delegation). Qualifying for one action doesn’t automatically qualify you for the other.
+**Delegation** depends on the tokens in your wallet now. **Voting** depends on the voting power delegated to you when the proposal recorded its snapshot. You can qualify for either action independently.
+
+For example, holding 10 UNI can qualify you for sponsored delegation. If you had only 10 UNI of voting power at the snapshot, you still need to pay gas to vote on that proposal.
 
 Connect the wallet you plan to use and check the fee before signing. Safe and other smart contract wallets pay their own gas.
 
