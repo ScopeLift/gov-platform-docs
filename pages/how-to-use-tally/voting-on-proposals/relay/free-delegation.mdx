@@ -1,15 +1,21 @@
 ---
-description: Relay enables free delegation for eligible token holders.
+description: Check whether your wallet qualifies for a sponsored delegation with Compound, ENS, or Uniswap.
 ---
 
 # Gasless delegation
 
-Token holders can delegate their voting power, whether to themselves or a trusted delegate, with Relay generously covering the associated gas fees for these delegation transactions. The mechanism operates seamlessly as organizations allocate a dedicated budget to Cactus for the facilitation of these transactions.
+Cactus covers gas for **one delegation per wallet per organization** in Compound, ENS, and Uniswap on Ethereum mainnet. You can delegate to yourself or to another address.
 
-However, certain restrictions are in place to ensure fair participation. To utilize this gasless delegation service, token holders must meet specific criteria, including holding the minimum token requirements stipulated by each organization. For token holders who do not meet these eligibility criteria, conventional delegation remains an option, with the responsibility of covering gas fees falling on the individual.
+## Does my wallet qualify?
 
-## **The restrictions for free delegation are as follows:**
+- Hold **at least 10 COMP, 10 ENS, or 10 UNI** in your wallet for the corresponding organization. Cactus checks your current balance again when you submit.
+- You must have an unused sponsored delegation for that organization. Previous sponsored delegations still count. Delegations you paid for yourself don’t count.
+- Your wallet must be able to sign the message directly. Safe and other smart contract wallets can’t use sponsorship.
 
-1. Cactus will only relay for token holders who hold at least a minimum number of governance tokens. The minimums vary per organization: 10 ENS, 10 UNI, 30 GTC, 40 ARB, or 50 POOL.
-2. Cactus will only relay a delegation transaction once per wallet per organization.
+For example, a wallet that received 10 ENS today can qualify even if it held no ENS in 2023. A wallet with 9 ENS and 100 ENS of voting power delegated to it falls short of the balance requirement.
 
+## How to delegate
+
+Connect your wallet and choose a delegate. If you qualify, leave **Use sponsored delegation** on and sign the message. Cactus submits the delegation and pays the gas fee.
+
+You pay gas for later delegations in that organization. Using your sponsored delegation doesn’t reduce your [sponsored vote allowance](/how-to-use-tally/voting-on-proposals/relay/gasless-voting).
