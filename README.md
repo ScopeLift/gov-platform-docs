@@ -1,6 +1,6 @@
 # Cactus Docs
 
-Source for the Cactus documentation site. Built with [Nextra](https://nextra.site) (Next.js + MDX) and deployed to GitHub Pages.
+Source for the Cactus documentation site. Built with [Nextra](https://nextra.site) (Next.js + MDX) and deployed to Vercel. The site is served under `/docs` at https://www.cactushq.xyz/docs.
 
 ## Development
 
@@ -8,7 +8,7 @@ Requires Node and pnpm (pinned via Volta in `package.json`).
 
 ```sh
 pnpm install
-pnpm dev          # local server on http://localhost:3000
+pnpm dev          # local server on http://localhost:3000/docs
 pnpm build        # static export to ./out
 ```
 

@@ -16,6 +16,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: mkdir link-root && ln -s ../out link-root/docs
 
       - name: Link check (internal)
         uses: lycheeverse/lychee-action@v2
@@ -23,7 +24,8 @@ jobs:
           args: >-
             --offline
             --no-progress
-            --root-dir ${{ github.workspace }}/out
+            --root-dir ${{ github.workspace }}/link-root
+            --fallback-extensions html
             --exclude-path node_modules
             --exclude-path .git
             './out/**/*.html'

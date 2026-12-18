@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path((?!docs(?:/|$)).*)",
+      "destination": "/docs/:path",
+      "permanent": true
+    }
+  ],
+  "rewrites": [{ "source": "/docs/:path*", "destination": "/:path*" }]
+}

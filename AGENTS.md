@@ -25,7 +25,7 @@ This repo was migrated from GitBook in early 2026 — it used to be a one-way sy
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev          # http://localhost:3000/docs
 pnpm build        # produces ./out/ (static export)
 ```
 
@@ -65,8 +65,10 @@ scripts/                  Historical one-off migration scripts. NOT load-bearing
   pr-check.yml            Build + lychee link check on PRs.
                           (No deploy workflow — Vercel handles that.)
 
-next.config.js            Next.js config. Static export, trailing slash, basePath
-                          (currently none — Vercel serves at root).
+next.config.js            Next.js config. Static export and basePath `/docs`.
+
+vercel.json               Serves the root-level export under /docs and redirects
+                          old root URLs to /docs.
 
 tsconfig.json             TypeScript config. Note: no `baseUrl` or `paths` —
                           they were deprecated in TS 6 and we don't use them.
@@ -79,7 +81,7 @@ globals.d.ts              Ambient module declarations for CSS imports.
 
 ### File and folder layout
 
-Every page is an `.mdx` file inside `pages/`. The URL is the path relative to `pages/`, minus `.mdx`. So `pages/on-chain-operations/governance/multigov.mdx` → `/on-chain-operations/governance/multigov`.
+Every page is an `.mdx` file inside `pages/`. The URL is the path relative to `pages/`, minus `.mdx`. So `pages/on-chain-operations/governance/multigov.mdx` → `/on-chain-operations/governance/multigov`, served at `/docs/on-chain-operations/governance/multigov`. Write links without `/docs`; Next.js adds the basePath.
 
 ### Folder + index pattern
 
@@ -186,6 +188,7 @@ Edit the `banner.content` JSX in `theme.config.tsx`. It's set to `dismissible: f
 
 These are non-obvious decisions baked into the repo. Don't "fix" them without understanding why they're there.
 
+- **The site lives under `/docs`.** The Cactus app proxies `www.cactushq.xyz/docs` to this project's production deployment, so `basePath` is `/docs`. Static export still writes files at the root of `out/`, so `vercel.json` rewrites `/docs/*` to them and redirects old root URLs such as `/how-to-use-tally` to `/docs/how-to-use-tally`. The CI link check resolves `/docs` links through a `link-root/docs` symlink to `out/`. Trailing slashes are off because the Cactus app strips them; turning them back on loops.
 - **Static export mode** (`output: "export"`) is on **only** because the CI link check runs against `./out/**/*.html`. Vercel doesn't require it. If we drop it, image optimization works (issue #4), but the link check needs reworking.
 - **Active sidebar folder can't be manually collapsed.** This is hardcoded in Nextra v3. We've enabled `sidebar.autoCollapse: true` to at least auto-close *other* folders when navigating, but the chevron on the folder you're currently inside will look broken. Expected. Re-evaluate during the v4 upgrade (see issue #3 comment thread).
 - **Lychee fragment checking is off** (`--include-fragments` not passed). Nextra emits absolute URLs for in-page anchors in its TOC, and lychee can't resolve `path/#anchor` to `path/index.html` for fragment lookup. Real bad anchor references will slip through CI; we caught the existing ones during migration but watch for new ones in PR review.
